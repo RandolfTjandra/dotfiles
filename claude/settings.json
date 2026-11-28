@@ -109,6 +109,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "Stop": [
@@ -135,8 +144,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/bin/cursor-fx-signal\" done >/dev/null 2>&1 || true",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -156,8 +165,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/bin/cursor-fx-signal\" >/dev/null 2>&1 || true",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
