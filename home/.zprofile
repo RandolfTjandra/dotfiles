@@ -14,4 +14,4 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(ssh-agent -s)"
 
-export DOTS="/Users/randolftjandra/Dev/dotfiles/"
+export DOTS="$HOME/Dev/dotfiles/"

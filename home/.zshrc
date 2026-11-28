@@ -96,7 +96,7 @@ fi
 # 1Password auto complete
 if [[ -o interactive ]]; then
   eval "$(op completion zsh)"; compdef _op op
-  source /Users/randolftjandra/.config/op/plugins.sh
+  source "$HOME/.config/op/plugins.sh"
 fi
 
 export PATH="/usr/local/opt/php@7.4/bin:$PATH"
