@@ -1,0 +1,18 @@
+#!/bin/sh
+# worktree-tab NAME [DIR] < handoff-prompt
+# Opens a new Rex tab at the repo containing DIR (default: current directory)
+# and starts `claude --worktree NAME` there with the handoff prompt from stdin.
+set -eu
+name=${1:-}
+dir=${2:-$PWD}
+case $name in
+  ''|*[!A-Za-z0-9._-]*) echo "worktree-tab: name must be letters, digits, . _ or - (got '$name')" >&2; exit 2 ;;
+esac
+common=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) ||
+  { echo "worktree-tab: not inside a git repository: $dir" >&2; exit 1; }
+root=$(dirname "$common")
+prompt=$(cat)
+[ -n "$prompt" ] || { echo "worktree-tab: the handoff prompt on stdin is empty" >&2; exit 2; }
+rex=$(command -v rex 2>/dev/null || echo "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex")
+claude=$(command -v claude 2>/dev/null || echo "$HOME/.local/bin/claude")
+exec "$rex" run --cwd "$root" --label "$name" -- "$claude" --worktree "$name" "$prompt"

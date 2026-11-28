@@ -234,6 +234,26 @@ else
   echo "Warning: $claude_statusline_src does not exist, skipping."
 fi
 
+# Helper scripts the hooks call (e.g. worktree-tab). Linked per file so
+# anything else placed in ~/.claude/bin stays local.
+claude_bin_dest="${claude_root_dest}/bin"
+mkdir -p "$claude_bin_dest"
+claude_bin_src="${dotslocation}/claude/bin"
+if [ -d "$claude_bin_src" ]; then
+  for bin_file in "$claude_bin_src"/*; do
+    [ -f "$bin_file" ] || continue
+    dest="${claude_bin_dest}/${bin_file##*/}"
+    if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+      echo "Warning: $dest is a real directory, skipping."
+      continue
+    fi
+    ln -sfn "$bin_file" "$dest"
+    echo "Linked $bin_file -> $dest"
+  done
+else
+  echo "Warning: $claude_bin_src does not exist, skipping."
+fi
+
 claude_hooks_src="${dotslocation}/claude/hooks"
 claude_hooks_dest="${claude_root_dest}/hooks"
 if [ -d "$claude_hooks_src" ]; then
