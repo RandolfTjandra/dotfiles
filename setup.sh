@@ -26,33 +26,38 @@ for dir in cmux fzf ghostty lsd kitty neofetch nvim sketchybar skhd tmux yabai z
   fi
 done
 
-# Keep ~/.config/herdr as a real directory and link only the individual files
-# owned by this repository.
-herdr_src="${dotslocation}/herdr"
-herdr_dest="$HOME/.config/herdr"
-if [ -L "$herdr_dest" ]; then
-  echo "Warning: $herdr_dest is a symlink, skipping."
-elif [ -e "$herdr_dest" ] && [ ! -d "$herdr_dest" ]; then
-  echo "Warning: $herdr_dest exists and is not a directory, skipping."
-elif [ -d "$herdr_src" ]; then
-  if [ ! -d "$herdr_dest" ]; then
-    echo "Creating $herdr_dest directory"
-    mkdir -p "$herdr_dest"
+# Keep these ~/.config dirs as real directories and link only the individual
+# files owned by this repository, so app-written state stays local.
+for dir in herdr rex; do
+  per_file_src="${dotslocation}/${dir}"
+  per_file_dest="$HOME/.config/${dir}"
+  if [ -L "$per_file_dest" ]; then
+    echo "Warning: $per_file_dest is a symlink, skipping."
+    continue
+  elif [ -e "$per_file_dest" ] && [ ! -d "$per_file_dest" ]; then
+    echo "Warning: $per_file_dest exists and is not a directory, skipping."
+    continue
+  elif [ ! -d "$per_file_src" ]; then
+    echo "Warning: $per_file_src does not exist, skipping."
+    continue
   fi
 
-  for herdr_file in "$herdr_src"/* "$herdr_src"/.[!.]* "$herdr_src"/..?*; do
-    [ -f "$herdr_file" ] || continue
-    dest="${herdr_dest}/${herdr_file##*/}"
+  if [ ! -d "$per_file_dest" ]; then
+    echo "Creating $per_file_dest directory"
+    mkdir -p "$per_file_dest"
+  fi
+
+  for per_file in "$per_file_src"/* "$per_file_src"/.[!.]* "$per_file_src"/..?*; do
+    [ -f "$per_file" ] || continue
+    dest="${per_file_dest}/${per_file##*/}"
     if [ -d "$dest" ] && [ ! -L "$dest" ]; then
       echo "Warning: $dest is a real directory, skipping."
       continue
     fi
-    ln -sfn "$herdr_file" "$dest"
-    echo "Linked $herdr_file -> $dest"
+    ln -sfn "$per_file" "$dest"
+    echo "Linked $per_file -> $dest"
   done
-else
-  echo "Warning: $herdr_src does not exist, skipping."
-fi
+done
 
 # Ghostty cursor effects: the herdr-aware signal helper the Claude Code and zsh
 # hooks call (see ghostty/cursor-fx/README.md). cursor-fx itself is installed
