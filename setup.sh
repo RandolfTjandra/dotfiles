@@ -18,6 +18,11 @@ echo "Linking config directories..."
 for dir in cmux fzf ghostty lsd kitty neofetch nvim sketchybar skhd tmux yabai zsh karabiner; do
   src="${dotslocation}/${dir}"
   dest="$HOME/.config/${dir}"
+  # ln -sfn would nest the link inside an existing real directory.
+  if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+    echo "Warning: $dest is a real directory, skipping."
+    continue
+  fi
   if [ -e "$src" ]; then
     ln -sfn "$src" "$dest"
     echo "Linked $src -> $dest"
