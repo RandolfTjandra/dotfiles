@@ -87,6 +87,17 @@ for file in .bashrc .fzf.bash .fzf.zsh .gitconfig .gitmessage .p10k.zsh .screenr
   fi
 done
 
+# tmux reads ~/.tmux.conf (or ~/.config/tmux/tmux.conf, without the leading dot),
+# so the tracked tmux/.tmux.conf is not found through ~/.config/tmux alone.
+tmux_conf_src="${dotslocation}/tmux/.tmux.conf"
+tmux_conf_dest="$HOME/.tmux.conf"
+if [ -e "$tmux_conf_src" ]; then
+  ln -sfn "$tmux_conf_src" "$tmux_conf_dest"
+  echo "Linked $tmux_conf_src -> $tmux_conf_dest"
+else
+  echo "Warning: $tmux_conf_src does not exist, skipping."
+fi
+
 hammerspoon_src="${dotslocation}/hammerspoon"
 hammerspoon_dest="$HOME/.hammerspoon"
 if [ -d "$hammerspoon_src" ]; then
