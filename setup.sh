@@ -131,6 +131,21 @@ else
   echo "Warning: $codex_profile_src does not exist, skipping."
 fi
 
+# Restore only desktop appearance themes. The CLI profile is separate.
+if command -v python3.12 >/dev/null 2>&1; then
+  theme_python=python3.12
+elif command -v python3.11 >/dev/null 2>&1; then
+  theme_python=python3.11
+else
+  theme_python=python3
+fi
+if "$theme_python" -c 'import tomllib' 2>/dev/null; then
+  "$theme_python" "$dotslocation/codex/themes/sync-themes.py" apply ||
+    echo "Warning: could not restore ChatGPT themes." >&2
+else
+  echo "Warning: ChatGPT theme sync needs Python 3.11 or newer. Skipping." >&2
+fi
+
 # Codex discovers global guidance from ~/.codex/AGENTS.md.
 codex_agents_src="${dotslocation}/codex/AGENTS.md"
 codex_agents_dest="${codex_root_dest}/AGENTS.md"
