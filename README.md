@@ -75,6 +75,7 @@ set, it shows the current value and asks for confirmation before overwriting.
 | `tmux/` | Tmux theme, scripts, bindings |
 | `yabai/`, `skhd/` | Window manager & hotkeys |
 | `sketchybar/` | Menu bar widgets and scripts |
+| `stablebar/` | StableBar widget scripts; `setup.sh` links `widgets/NAME.sh` to `~/.local/bin/stablebar-NAME`. `config.json` is an old copy and isn't linked (the live config syncs through iCloud) |
 | `hex/` | Hex dictation preferences; run `hex/apply-settings.sh` by hand (not linked by `setup.sh`) |
 | `vorssaint/` | Window layout gaps and shortcuts; run `vorssaint/apply-settings.sh` by hand (not linked by `setup.sh`) |
 | `karabiner/` | Keyboard remaps + backups |
@@ -92,7 +93,7 @@ set, it shows the current value and asks for confirmation before overwriting.
 - `setup.sh` uses `ln -sfn`, so existing files are replaced with symlinks—back up anything custom first.
 - Most CLI tools and desktop apps are captured in `Brewfile`; install them with `brew bundle --file Brewfile`.
 - Neovim expects `python3`, `node`, `npm`, and `stylua` in `PATH`; those are included in `Brewfile`, though I still use `pyenv`/`nvm` in shell config too.
-- The WaniKani SketchyBar token is loaded at shell startup from `op` when `op` is installed and signed in.
+- The StableBar WaniKani widget reads its token from 1Password (`op`) on first run, then caches it in the login Keychain. It only goes back to 1Password if the cached token is missing or WaniKani rejects it.
 - Kitty themes include a bundled Dracula pack (`kitty/themes/kitty-master/`).
 - Terminal/tmux status icons need a Nerd Font. Kitty's `symbol_map` pins them to `FiraCode Nerd Font Mono`, installed via the tracked cask (`brew bundle` covers it, or run `brew install --cask font-fira-code-nerd-font` directly). Only use brew-managed Nerd Font casks—hand-installed font files in `~/Library/Fonts/` drift across Nerd Font versions and render the wrong glyphs.
 - macOS automation tools (Yabai, SKHD, Sketchybar, Karabiner, Hammerspoon) need permissions; follow their docs.
