@@ -1,5 +1,8 @@
 tap "1password/tap"
+tap "anomalyco/tap"
+tap "asmvik/formulae"
 tap "charmbracelet/tap"
+tap "cmacrae/formulae"
 tap "dracula/install"
 tap "ehfeng/ted"
 tap "epk/epk"
@@ -7,9 +10,7 @@ tap "evanpurkhiser/personal"
 tap "felixkratz/formulae"
 tap "finefindus/tap"
 tap "fsouza/prettierd"
-tap "homebrew/cask-fonts"
 tap "homebrew/services"
-tap "koekeishiya/formulae"
 tap "manaflow-ai/cmux"
 tap "metafates/mangal"
 tap "osx-cross/arm"
@@ -219,9 +220,9 @@ brew "finefindus/tap/artem"
 # prettier, on SPEED!
 brew "fsouza/prettierd/prettierd"
 # Simple hotkey-daemon for macOS.
-brew "koekeishiya/formulae/skhd"
+brew "asmvik/formulae/skhd"
 # A tiling window manager for macOS based on binary space partitioning.
-brew "koekeishiya/formulae/yabai"
+brew "asmvik/formulae/yabai"
 # The ultimate CLI manga downloader!
 brew "metafates/mangal/mangal"
 # Pre-built GNU toolchain for Arm Cortex-M and Cortex-R processors
@@ -234,6 +235,22 @@ brew "oven-sh/bun/bun"
 brew "qmk/qmk/qmk"
 # App runtime and UX toolkit for pixel-based apps.
 brew "tidbyt/tidbyt/pixlet"
+# Tool for emulating mouse and keyboard events
+brew "cliclick"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Postgres development platform
+brew "supabase"
+# Incremental parsing library
+brew "tree-sitter"
+# Parser generator tool (nvim-treesitter needs it to build parsers)
+brew "tree-sitter-cli"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig@0.16"
+brew "anomalyco/tap/opencode-v2"
+brew "cmacrae/formulae/spacebar"
 # Command-line interface for 1Password
 cask "1password-cli"
 # Multi-track audio editor and recorder
@@ -275,6 +292,22 @@ cask "spaceman"
 cask "vial"
 # Open-source code editor
 cask "visual-studio-code"
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Local voice dictation
+cask "anomalyco/tap/hex"
+# Keyboard customiser
+cask "karabiner-elements"
+# GPU-based terminal emulator
+cask "kitty"
+# LLM server built on MLX
+cask "osaurus"
+# Native terminal coding agents command center
+cask "supacode"
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
 vscode "alexanderte.dainty-nord-vscode"
 vscode "bmewburn.vscode-intelephense-client"
 vscode "eyhn.vscode-vibrancy"

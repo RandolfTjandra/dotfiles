@@ -10,5 +10,5 @@ if ! command -v brew >/dev/null 2>&1; then
   exit 1
 fi
 
-brew bundle dump --file="$brewfile_path" --force --describe
+brew bundle dump --file="$brewfile_path" --force
 echo "Updated $brewfile_path"
