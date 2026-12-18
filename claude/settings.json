@@ -52,6 +52,14 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -62,6 +70,14 @@
             "type": "command",
             "command": "[ -n \"${SUPACODE_SURFACE_ID:-}\" ] && { __tty=$(ps -o tty= -p \"$PPID\" 2>/dev/null | tr -d '[:space:]'); case \"$__tty\" in *[0-9]*) __tty=\"/dev/${__tty#/dev/}\";; *) __tty=\"/dev/tty\";; esac; __sp=\"\"; [ -n \"${SUPACODE_SOCKET_PATH:-}\" ] && __sp=\";pid=$PPID\"; printf '\\033]3008;start=claude;event=idle%s\\033\\\\' \"$__sp\" > \"$__tty\"; } >/dev/null 2>&1 || true # supacode-managed-hook",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
           }
         ]
       }
@@ -108,6 +124,14 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -126,6 +150,14 @@
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
           }
         ]
       }
@@ -158,6 +190,14 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -177,6 +217,65 @@
             "command": "\"$HOME/.local/bin/cursor-fx-signal\" >/dev/null 2>&1 || true",
             "timeout": 5,
             "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "timeout": 7200,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
+            "type": "command"
           }
         ]
       }
