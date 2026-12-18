@@ -360,7 +360,7 @@ echo "Linking binaries..."
 
 mkdir -p "$HOME/.local/bin"
 
-for bin in diff-so-fancy stablebar-wanikani; do
+for bin in diff-so-fancy; do
   src="${dotslocation}/bin/${bin}"
   dest="$HOME/.local/bin/${bin}"
   if [ -e "$src" ]; then
@@ -369,6 +369,20 @@ for bin in diff-so-fancy stablebar-wanikani; do
   else
     echo "Warning: $src does not exist, skipping."
   fi
+done
+
+# StableBar widget scripts. ~/.config/stablebar may be a link into iCloud, so
+# they go in ~/.local/bin instead: widgets/NAME.sh becomes stablebar-NAME.
+for widget in "${dotslocation}/stablebar/widgets"/*.sh; do
+  [ -f "$widget" ] || continue
+  widget_name="$(basename "$widget" .sh)"
+  dest="$HOME/.local/bin/stablebar-${widget_name}"
+  if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+    echo "Warning: $dest is a real directory, skipping."
+    continue
+  fi
+  ln -sfn "$widget" "$dest"
+  echo "Linked $widget -> $dest"
 done
 
 # Link git hooks if they exist
