@@ -1,22 +1,46 @@
 #!/bin/sh
 # StableBar script widget: WaniKani lesson and review counts.
-# The API token is read from 1Password on every run and never written to disk.
+# The API token comes from 1Password and is cached in the login Keychain, so
+# 1Password only prompts on the first run or after WaniKani rejects the token.
 # On failure, exit nonzero: StableBar keeps the last counts and shows a warning.
+# To clear the cache: security delete-generic-password -s stablebar-wanikani
 
-PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+service="stablebar-wanikani"
 
-key="$(op read 'op://Personal/Wanikani API key/password')" || exit 1
-if [ -z "$key" ]; then
-  echo "WaniKani token is empty in 1Password" >&2
+# Secrets go through stdin so they don't show up in `ps`.
+fetch() {
+  printf 'Authorization: Bearer %s\n' "$1" |
+    curl -sS --max-time 15 -w '\n%{http_code}' -H @- \
+      -H 'Wanikani-Revision: 20170710' https://api.wanikani.com/v2/summary
+}
+
+status=""
+key="$(security find-generic-password -s "$service" -w 2>/dev/null)"
+if [ -n "$key" ]; then
+  response="$(fetch "$key")" || exit 1
+  status="${response##*
+}"
+fi
+
+if [ -z "$key" ] || [ "$status" = 401 ]; then
+  key="$(op read 'op://Personal/Wanikani API key/password')" || exit 1
+  response="$(fetch "$key")" || exit 1
+  status="${response##*
+}"
+  if [ "$status" = 200 ]; then
+    printf 'add-generic-password -U -a wanikani -s %s -w "%s"\n' "$service" "$key" |
+      security -i >/dev/null || echo "Could not cache the token in Keychain" >&2
+  fi
+fi
+
+if [ "$status" != 200 ]; then
+  echo "WaniKani returned HTTP $status" >&2
   exit 1
 fi
 
-# The header goes through stdin so the token doesn't show up in `ps`.
-response="$(printf 'Authorization: Bearer %s\n' "$key" |
-  curl -fsS --max-time 15 -H @- -H 'Wanikani-Revision: 20170710' \
-    https://api.wanikani.com/v2/summary)" || exit 1
-
-printf '%s' "$response" | jq -ce '
+printf '%s' "${response%
+*}" | jq -ce '
   (.data.lessons | map(.subject_ids) | flatten | unique | length) as $lessons
   | (.data.reviews[0].subject_ids // [] | unique | length) as $reviews
   | {text: "wk l:\($lessons) r:\($reviews)",
