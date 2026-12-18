@@ -16,6 +16,10 @@ case "$ep" in
   *) exit 0 ;;     # claude-desktop / unknown → silent
 esac
 
+# Rex surfaces agent status itself. Check TERM_PROGRAM, not REX_*: tmux resets the
+# former, while the latter leaks into a tmux server later attached from elsewhere.
+[ "${TERM_PROGRAM:-}" = rex ] && exit 0
+
 proj=$(basename "${cwd:-$PWD}")
 tn=$(command -v terminal-notifier || echo /opt/homebrew/bin/terminal-notifier)
 
