@@ -1,5 +1,12 @@
 #!/bin/sh
 
+# Sourcing this from zsh runs it as zsh, where an unmatched glob is a fatal
+# error, so it would stop halfway through linking.
+if [ -n "${ZSH_VERSION:-}" ]; then
+  echo "Run ./setup.sh instead of sourcing it or running it with zsh." >&2
+  return 1 2>/dev/null || exit 1
+fi
+
 # Set DOTFILES variable if not already set
 if [ -z "$DOTFILES" ]; then
   echo "Setting DOTFILES to current directory: $(pwd)"
