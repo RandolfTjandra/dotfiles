@@ -1,0 +1,37 @@
+{
+  "keyboard_model_switching.enabled": true,
+  "keyboard_model_switching.mappings": {
+    "com.apple.inputmethod.Kotoeri.RomajiTyping.Japanese": {
+      "language": "ja",
+      "model": "cohere_transcribe_2"
+    },
+    "com.apple.keylayout.ABC": {
+      "language": "en",
+      "model": "parakeet_unified_en"
+    }
+  },
+  "release_microphone_while_idle": true,
+  "sound_theme": "wood",
+  "recording_audio_behavior": "duck",
+  "recording_duck_volume": 0.4,
+  "shortcut_mode": "toggle",
+  "dictation_hotkey": "control+option+shift+q",
+  "show_dock_icon": false,
+  "labs.sound_alike_vocabulary": true,
+  "labs.new_settings_window": true,
+  "labs.new_settings_window_agents_done": true,
+  "labs.vocabulary_menu": true,
+  "labs.unload_idle": true,
+  "labs.keep_microphone_open": true,
+  "labs.tech_words": true,
+  "labs.history_stats": true,
+  "labs.history_stats_strip": true,
+  "labs.hide_menu_bar_icon": true,
+  "labs.appearance": true,
+  "labs.appearance_theme": "dark",
+  "labs.notch_indicator": true,
+  "labs.liquid_glass_hud": true,
+  "labs.voice_isolation": true,
+  "labs.speakers_only": true,
+  "indicator_position": "bottom"
+}

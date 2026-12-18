@@ -75,6 +75,7 @@ set, it shows the current value and asks for confirmation before overwriting.
 | `tmux/` | Tmux theme, scripts, bindings |
 | `yabai/`, `skhd/` | Window manager & hotkeys |
 | `sketchybar/` | Menu bar widgets and scripts |
+| `hex/` | Hex dictation preferences; run `hex/apply-settings.sh` by hand (not linked by `setup.sh`) |
 | `karabiner/` | Keyboard remaps + backups |
 | `git/`, `gitconfig/` | Git hooks and environment-specific configs |
 | `agents/`, `codex/` | Shared agent guidance and Codex-specific profiles, rules, and skills |
