@@ -33,7 +33,7 @@ done
 
 # Keep these ~/.config dirs as real directories and link only the individual
 # files owned by this repository, so app-written state stays local.
-for dir in herdr rex; do
+for dir in herdr rex stablebar; do
   per_file_src="${dotslocation}/${dir}"
   per_file_dest="$HOME/.config/${dir}"
   if [ -L "$per_file_dest" ]; then

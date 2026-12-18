@@ -1,0 +1,175 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "theme": {
+    "id": "dot"
+  },
+  "bar": {
+    "offset": 0,
+    "belowMenuBar": false,
+    "keepWindowsClear": true,
+    "revealOnHover": [],
+    "keepNotificationsClear": true,
+    "appearance": null
+  },
+  "widgets": [
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true
+    },
+    {
+      "id": "apple",
+      "position": "left",
+      "type": "appleMenu"
+    },
+    {
+      "id": "app-menu",
+      "position": "left",
+      "type": "appMenu"
+    },
+    {
+      "details": true,
+      "id": "battery",
+      "layout": {
+        "children": [
+          {
+            "type": "battery"
+          },
+          {
+            "field": "text",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      },
+      "position": "right",
+      "type": "battery"
+    },
+    {
+      "details": true,
+      "format": "EEE MMM d  HH:mm",
+      "id": "clock",
+      "layout": {
+        "children": [
+          {
+            "field": "date",
+            "role": "secondary",
+            "type": "field"
+          },
+          {
+            "field": "time",
+            "role": "time",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      },
+      "position": "right",
+      "type": "clock"
+    },
+    {
+      "id": "menu-bar-items",
+      "position": "right",
+      "type": "menuBarItems"
+    },
+    {
+      "id": "quick-toggles",
+      "position": "right",
+      "type": "quickToggles"
+    }
+  ],
+  "workspaceSource": "spaces",
+  "packages": [
+    {
+      "enabled": true,
+      "id": "now-playing",
+      "settings": {
+        "barLook": "Compact",
+        "barWidth": 160
+      },
+      "version": "2.0.0"
+    },
+    {
+      "enabled": true,
+      "id": "weather",
+      "settings": {
+        "location": "",
+        "units": "metric"
+      },
+      "version": "1.0.3"
+    },
+    {
+      "enabled": true,
+      "id": "ai-usage",
+      "settings": {
+        "antigravity": "Session and week",
+        "antigravityModels": "Gemini",
+        "claude": "Session and week",
+        "claudeAccounts": "",
+        "codex": "Session and week",
+        "layout": "Stacked",
+        "meters": "Show",
+        "percentages": "Show",
+        "percentagesShow": "What's left",
+        "resetTimes": "Hide",
+        "updates": "Every 5 minutes"
+      },
+      "version": "1.6.1"
+    }
+  ],
+  "widgetOrder": [
+    "apple",
+    "app-menu",
+    "now-playing",
+    "weather",
+    "sound",
+    "battery",
+    "clock",
+    "menu-bar-items",
+    "quick-toggles",
+    "ai-usage"
+  ],
+  "widgetOverrides": {
+    "now-playing": {
+      "position": "center"
+    },
+    "weather": {
+      "position": "right"
+    },
+    "ai-usage": {
+      "enabled": true,
+      "position": "right"
+    }
+  },
+  "profiles": [
+    {
+      "configuration": {
+        "bar": {
+          "followsWallpaper": false
+        }
+      },
+      "name": "Catppuccin edits",
+      "when": {
+        "theme": "catppuccin"
+      }
+    },
+    {
+      "configuration": {
+        "bar": {
+          "textFollowsBackground": true
+        },
+        "tokens": {
+          "surface": {
+            "dark": "#373737ff",
+            "light": "#ecececff"
+          }
+        }
+      },
+      "name": "Dot edits",
+      "when": {
+        "theme": "dot"
+      }
+    }
+  ]
+}
