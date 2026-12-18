@@ -360,7 +360,7 @@ echo "Linking binaries..."
 
 mkdir -p "$HOME/.local/bin"
 
-for bin in diff-so-fancy; do
+for bin in diff-so-fancy stablebar-wanikani; do
   src="${dotslocation}/bin/${bin}"
   dest="$HOME/.local/bin/${bin}"
   if [ -e "$src" ]; then
