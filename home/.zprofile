@@ -1,6 +1,4 @@
 #eval "$(/usr/local/bin/brew shellenv)"
-#eval "$(ssh-agent -s)"
-##--apple-use-keychain and --apple-load-keychain
 
 #export BASH_STUFF="/Users/randolf/Dev/dotfiles/"
 
@@ -12,6 +10,5 @@
 #export PATH
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
-eval "$(ssh-agent -s)"
 
 export DOTS="$HOME/Dev/dotfiles/"
