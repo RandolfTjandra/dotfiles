@@ -1,0 +1,4 @@
+[
+  {"fileName": "alucard-light.png", "isPrimary": true, "isForLight": true},
+  {"fileName": "dracula-dark.png", "isForDark": true}
+]
