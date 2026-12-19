@@ -78,6 +78,7 @@ set, it shows the current value and asks for confirmation before overwriting.
 | `stablebar/` | StableBar widget scripts; `setup.sh` links `widgets/NAME.sh` to `~/.local/bin/stablebar-NAME`. `config.json` is an old copy and isn't linked (the live config syncs through iCloud) |
 | `hex/` | Hex dictation preferences; run `hex/apply-settings.sh` by hand (not linked by `setup.sh`) |
 | `vorssaint/` | Window layout gaps and shortcuts; run `vorssaint/apply-settings.sh` by hand (not linked by `setup.sh`) |
+| `dracula/` | Light/dark wallpaper (Alucard and Dracula); add it by hand in System Settings |
 | `karabiner/` | Keyboard remaps + backups |
 | `git/`, `gitconfig/` | Git hooks and environment-specific configs |
 | `agents/`, `codex/` | Shared agent guidance and Codex-specific profiles, rules, and skills |
