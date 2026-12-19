@@ -97,7 +97,7 @@ Because `~/.config/sketchybar` points into this repository, that file appears
 as `sketchybar/.env`; it is ignored by Git and must never be committed.
 
 If no environment file is present and the 1Password CLI is installed and
-signed in, the plugin instead reads `op://Personal/Wanikani API key/password`.
+signed in, the plugin instead reads `op://Private/aqbkdeisvbdww6hpfp3t5ab6wm/credential`.
 Without either credential source, the bar still runs and the item displays
 `no api key`.
 

@@ -24,7 +24,7 @@ if [ -n "$key" ]; then
 fi
 
 if [ -z "$key" ] || [ "$status" = 401 ]; then
-  key="$(op read 'op://Personal/Wanikani API key/password')" || exit 1
+  key="$(op read 'op://Private/aqbkdeisvbdww6hpfp3t5ab6wm/credential')" || exit 1
   response="$(fetch "$key")" || exit 1
   status="${response##*
 }"

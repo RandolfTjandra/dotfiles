@@ -12,7 +12,7 @@ fi
 key="${WK_API_KEY:-${WK_KEY:-}}"
 
 if [ -z "$key" ] && command -v op >/dev/null 2>&1; then
-  key="$(op read 'op://Personal/Wanikani API key/password' 2>/dev/null || true)"
+  key="$(op read 'op://Private/aqbkdeisvbdww6hpfp3t5ab6wm/credential' 2>/dev/null || true)"
 fi
 
 if [ -z "$key" ]; then
