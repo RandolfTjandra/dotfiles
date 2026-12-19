@@ -44,4 +44,5 @@ printf '%s' "${response%
   (.data.lessons | map(.subject_ids) | flatten | unique | length) as $lessons
   | (.data.reviews[0].subject_ids // [] | unique | length) as $reviews
   | {text: "wk l:\($lessons) r:\($reviews)",
-     tooltip: "WaniKani: \($lessons) lessons, \($reviews) reviews"}'
+     tooltip: "WaniKani: \($lessons) lessons, \($reviews) reviews",
+     fields: {lessons: "l:\($lessons)", reviews: "r:\($reviews)"}}'
