@@ -19,6 +19,77 @@
       "details": true
     },
     {
+      "id": "audio-output",
+      "type": "audio",
+      "position": "right",
+      "layout": {
+        "type": "symbol",
+        "name": "airplayaudio"
+      },
+      "popup": {
+        "openOnHover": true,
+        "dismissOnAction": true,
+        "style": {
+          "width": 290,
+          "paddingHorizontal": 14,
+          "paddingVertical": 12,
+          "spacing": 6
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "text",
+              "text": "Audio Output",
+              "style": {
+                "fontWeight": "bold",
+                "fontSize": 14
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "list",
+              "source": "devices",
+              "row": {
+                "type": "row",
+                "selectOutputDeviceField": "id",
+                "style": {
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 6,
+                  "cornerRadius": 8,
+                  "states": {
+                    "hover": {
+                      "background": "@token.surfaceRaised"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "name"
+                  },
+                  {
+                    "type": "symbol",
+                    "name": "checkmark",
+                    "alignment": "trailing",
+                    "showWhen": {
+                      "field": "selected",
+                      "equals": "true"
+                    },
+                    "style": {
+                      "foreground": "@token.accent"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "apple",
       "position": "left",
       "type": "appleMenu"
@@ -124,6 +195,7 @@
     "now-playing",
     "weather",
     "sound",
+    "audio-output",
     "battery",
     "clock",
     "menu-bar-items",

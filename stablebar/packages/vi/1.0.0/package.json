@@ -1,0 +1,8 @@
+{
+  "id": "vi",
+  "name": "VI",
+  "kind": "theme",
+  "version": "1.0.0",
+  "entry": "config.json",
+  "description": "Vice City sunsets with violet, hot pink, peach and ocean blue."
+}

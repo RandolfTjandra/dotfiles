@@ -1,0 +1,8 @@
+{
+  "description" : "Based on dracula.",
+  "entry" : "config.json",
+  "id" : "dracula",
+  "kind" : "theme",
+  "name" : "dracula",
+  "version" : "1.0.1"
+}
