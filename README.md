@@ -63,6 +63,19 @@ This symlinks `claude/statusline.sh` to `~/.claude/statusline.sh` and points
 `statusLine` in `~/.claude/settings.json` at it. If `statusLine` is already
 set, it shows the current value and asks for confirmation before overwriting.
 
+### OpenCode project coordinator pilot
+
+Open this repo in OpenCode, start a chat with the **coordinator** agent, rename
+it **Project Coordinator**, and pin it. Try “Start a `shell-startup` thread and
+inspect where my Zsh startup configuration is loaded.” Then ask that same chat
+to follow up with the thread.
+
+Workers share this checkout and report back to the coordinator, so keep
+overlapping edits sequential. OpenCode stores the thread names with the child
+sessions; use the same pinned chat to retain the mapping. You can archive a
+worker from OpenCode and ask the coordinator to resume it later. Deleting the
+coordinator also deletes its children.
+
 ---
 
 ## Directory map
