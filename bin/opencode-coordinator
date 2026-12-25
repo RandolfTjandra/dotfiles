@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 0 ] && { [ "$#" -ne 1 ] || [ "$1" != "--print-id" ]; }; then
+  echo "Usage: opencode-coordinator [--print-id]" >&2
+  exit 2
+fi
+
+directory=$(pwd -P)
+encoded_directory=$(jq -rn --arg value "$directory" '$value | @uri')
+location=$(opencode api get "/api/location?location%5Bdirectory%5D=$encoded_directory")
+project=$(printf '%s\n' "$location" | jq -er '.project.id')
+canonical=$(printf '%s\n' "$location" | jq -er '.project.canonical')
+title="Project Coordinator"
+
+# A stable ID lets two launchers create the same coordinator concurrently.
+digest=$(printf '%s\n%s\n' "$project" "$canonical" | shasum -a 256)
+id="ses_coordinator_${digest%% *}"
+
+if ! session=$(opencode api get "/api/session/$id" 2>/dev/null); then
+  # Adopt the original pilot or a coordinator already created in Desktop.
+  encoded_project=$(jq -rn --arg value "$project" '$value | @uri')
+  page_url="/api/session?project=$encoded_project&parentID=null&order=asc"
+  while [ -n "$page_url" ]; do
+    candidates=$(opencode api get "$page_url")
+    session=$(printf '%s\n' "$candidates" | jq -c \
+      --arg id "$id" --arg title "$title" --arg canonical "$canonical" '
+      [.data[] | select(.location.directory == $canonical and (
+        .metadata["dotfiles.project-coordinator.root"] == $id or
+        (.agent == "coordinator" and .title == $title)
+      ))] | first | select(. != null) | {data: .}
+    ')
+    [ -z "$session" ] || break
+
+    cursor=$(printf '%s\n' "$candidates" | jq -r '.cursor.next // empty | @uri')
+    page_url=
+    if [ -n "$cursor" ]; then
+      page_url="/api/session?cursor=$cursor"
+    fi
+  done
+
+  if [ -z "$session" ]; then
+    body=$(jq -nc --arg id "$id" --arg title "$title" --arg directory "$canonical" \
+      '{id:$id, title:$title, location:{directory:$directory}, agent:"coordinator"}')
+    session=$(opencode api post /api/session --data "$body")
+  elif ! printf '%s\n' "$session" | jq -e --arg id "$id" \
+    '.data.metadata["dotfiles.project-coordinator.root"] == $id' >/dev/null; then
+    adopted_id=$(printf '%s\n' "$session" | jq -er '.data.id')
+    body=$(printf '%s\n' "$session" | jq -c --arg id "$id" \
+      '{metadata: ((.data.metadata // {}) + {"dotfiles.project-coordinator.root": $id})}')
+    opencode api patch "/api/session/$adopted_id" --data "$body" >/dev/null
+  fi
+fi
+
+session_id=$(printf '%s\n' "$session" | jq -er '.data.id')
+session_dir=$(printf '%s\n' "$session" | jq -er '.data.location.directory')
+if printf '%s\n' "$session" | jq -e '.data.time.archived != null' >/dev/null; then
+  opencode api patch "/api/session/$session_id" --data '{"archived":false}' >/dev/null
+fi
+
+if [ "${1:-}" = "--print-id" ]; then
+  printf '%s\n' "$session_id"
+else
+  exec opencode --session "$session_id" "$session_dir"
+fi

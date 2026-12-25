@@ -3,7 +3,7 @@ import { Plugin } from "@opencode/plugin"
 
 const coordinatorAgent = "coordinator"
 const threadMetadata = "dotfiles.project-coordinator.thread"
-const threadKey = "^[a-z0-9]+(-[a-z0-9]+)*$"
+const threadKeyPattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
 
 export default Plugin.define({
   id: "dotfiles.project-coordinator",
@@ -51,7 +51,7 @@ export default Plugin.define({
         input: {
           type: "object",
           properties: {
-            key: { type: "string", pattern: threadKey, maxLength: 64 },
+            key: { type: "string", pattern: threadKeyPattern, maxLength: 64 },
             task: { type: "string", minLength: 1 },
           },
           required: ["key", "task"],

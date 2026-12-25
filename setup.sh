@@ -371,6 +371,10 @@ for bin in diff-so-fancy; do
   fi
 done
 
+# Install the OpenCode agent and server plugin globally as individual links.
+sh "$dotslocation/opencode/install-coordinator.sh" ||
+  echo "Warning: could not fully install the OpenCode coordinator." >&2
+
 # StableBar widget scripts. ~/.config/stablebar may be a link into iCloud, so
 # they go in ~/.local/bin instead: widgets/NAME.sh becomes stablebar-NAME.
 for widget in "${dotslocation}/stablebar/widgets"/*.sh; do

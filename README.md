@@ -63,12 +63,17 @@ This symlinks `claude/statusline.sh` to `~/.claude/statusline.sh` and points
 `statusLine` in `~/.claude/settings.json` at it. If `statusLine` is already
 set, it shows the current value and asks for confirmation before overwriting.
 
-### OpenCode project coordinator pilot
+### OpenCode project coordinator
 
-Open this repo in OpenCode, start a chat with the **coordinator** agent, rename
-it **Project Coordinator**, and pin it. Try “Start a `shell-startup` thread and
-inspect where my Zsh startup configuration is loaded.” Then ask that same chat
-to follow up with the thread.
+`setup.sh` installs the **coordinator** agent and plugin globally, so projects
+don't need to copy configuration from this repo. To install only this piece,
+run `sh opencode/install-coordinator.sh`.
+
+From any repo, run `opencode-coordinator` to create or reopen that project's
+**Project Coordinator** chat. For Desktop, run `opencode-coordinator --print-id`
+to provision the chat without opening the TUI, then find **Project Coordinator**
+in session search and pin it. Try “Start a `shell-startup` thread and inspect
+where my Zsh startup configuration is loaded.” Send follow-ups to the same chat.
 
 Workers share this checkout and report back to the coordinator, so keep
 overlapping edits sequential. OpenCode stores the thread names with the child
@@ -95,6 +100,7 @@ coordinator also deletes its children.
 | `karabiner/` | Keyboard remaps + backups |
 | `git/`, `gitconfig/` | Git hooks and environment-specific configs |
 | `agents/`, `codex/` | Shared agent guidance and Codex-specific profiles, rules, and skills |
+| `opencode/` | Global OpenCode project coordinator agent and server plugin |
 | `home/` | Dotfiles linked into `$HOME` |
 | `bin/` | Local executables linked into `$HOME/.local/bin` |
 | `docs/` | Manual setup notes and examples |

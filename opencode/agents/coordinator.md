@@ -1,5 +1,5 @@
 ---
-description: Coordinates ongoing work from one pinned project chat
+description: Coordinates ongoing work from the project's pinned chat
 mode: primary
 permissions:
   - action: edit
