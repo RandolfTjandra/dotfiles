@@ -7,10 +7,11 @@ if [ -n "${ZSH_VERSION:-}" ]; then
   return 1 2>/dev/null || exit 1
 fi
 
-# Set DOTFILES variable if not already set
-if [ -z "$DOTFILES" ]; then
-  echo "Setting DOTFILES to current directory: $(pwd)"
-  export DOTFILES="$(pwd)"
+# Default to the directory containing this script.
+if [ -z "${DOTFILES:-}" ]; then
+  DOTFILES="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)" || exit 1
+  export DOTFILES
+  echo "Setting DOTFILES to repository directory: $DOTFILES"
 fi
 dotslocation="${DOTFILES}"
 
