@@ -31,7 +31,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -56,8 +55,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -76,8 +75,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -128,8 +127,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -156,8 +155,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -194,8 +193,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -223,8 +222,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -233,9 +232,9 @@
       {
         "hooks": [
           {
+            "type": "command",
             "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "timeout": 7200,
-            "type": "command"
+            "timeout": 7200
           }
         ]
       }
@@ -244,8 +243,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -254,8 +253,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -264,8 +263,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -274,8 +273,8 @@
       {
         "hooks": [
           {
-            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude",
-            "type": "command"
+            "type": "command",
+            "command": "'/Applications/StableBar.app/Contents/MacOS/StableBar' hook claude"
           }
         ]
       }
@@ -308,14 +307,14 @@
       "autoCompactWindow": "auto"
     }
   },
+  "voice": {
+    "enabled": false
+  },
   "theme": "custom:dracula",
   "editorMode": "normal",
   "verbose": false,
   "autoCompactEnabled": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": false,
-  "voice": {
-    "enabled": false
-  }
+  "voiceEnabled": false
 }
